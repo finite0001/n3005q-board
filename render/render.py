@@ -25,7 +25,10 @@ from datetime import datetime, timezone
 
 from PIL import Image, ImageDraw, ImageFont
 
+from pathlib import Path
+
 import aviation as av
+from text_board import write_board
 
 W, H = 400, 600
 
@@ -481,6 +484,18 @@ def main():
     }
     with open(os.path.join(out, "status.json"), "w") as f:
         json.dump(status, f, indent=2)
+
+
+    if cfg.get("bottom_band", "frequencies") == "currency":
+        rows = [(chip["label"], f'{chip["value"]} ({chip["sub"]})')
+                for chip in build_chips(cfg, now)[:cfg["thresholds"]["chips_shown"]]]
+    else:
+        frequencies = cfg.get("frequencies") or {}
+        rows = [(f["label"], fmt_mhz(f["mhz"]) + " MHz")
+                for f in frequencies.get("primary", [])[:4]]
+        rows.extend((key.capitalize(), frequencies[key]) for key in ("extras", "verified")
+                    if frequencies.get(key))
+    write_board(Path(out) / "index.html", status, fc, rwys, rows)
 
     print(json.dumps(status, indent=2))
     if errors:
