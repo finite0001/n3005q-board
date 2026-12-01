@@ -4,7 +4,9 @@ A 4" color e-ink preflight card for KVGT, running on an M5Stack M5Paper Color.
 Density altitude now and through the day, crosswind components for every
 runway end, active TFRs, and the field's comm frequencies.
 
-![card](public/card_preview.png)
+![Example N3005Q e-ink flight board](public/card_preview.png)
+
+The published board’s home page presents the current observation, forecast, runway winds, notices, and aircraft details as text.
 
 ## How it is put together
 

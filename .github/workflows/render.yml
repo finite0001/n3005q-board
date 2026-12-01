@@ -49,7 +49,9 @@ jobs:
           git fetch --depth=1 origin output || true
           if git cat-file -e origin/output:public/card.png 2>/dev/null; then
             git show origin/output:public/card.png > /tmp/prev.png
-            if cmp -s /tmp/prev.png public/card.png; then
+            if cmp -s /tmp/prev.png public/card.png &&
+               git show origin/output:public/index.html > /tmp/prev.html &&
+               cmp -s /tmp/prev.html public/index.html; then
               echo "identical render, nothing to publish"
               echo "skip=true" >> "$GITHUB_OUTPUT"
             fi
